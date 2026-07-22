@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ur">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky — Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lang-ur theme-idle">
+
+    <div class="fx-layer fx-stars" id="fxStars"></div>
+    <div class="fx-layer fx-sun" id="fxSun">
+        <div class="sun-rays"></div>
+        <div class="sun-core"></div>
+    </div>
+    <div class="fx-layer fx-moon" id="fxMoon"></div>
+    <div class="fx-layer fx-clouds" id="fxClouds">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+    </div>
+    <div class="fx-layer fx-rain" id="fxRain"></div>
+    <div class="fx-layer fx-snow" id="fxSnow"></div>
+    <div class="fx-lightning" id="fxLightning"></div>
+
+    <div class="app">
+        <div class="top-row">
+            <div class="eyebrow" id="eyebrowText">آج کا موسم</div>
+            <div class="lang-toggle">
+                <button id="btnUrdu" class="active" data-lang="ur">اردو</button>
+                <button id="btnEnglish" data-lang="en">English</button>
+            </div>
+        </div>
+
+        <div class="search-row">
+            <input type="text" id="cityInput" placeholder="شہر کا نام لکھیں (مثلاً کراچی)" />
+            <button id="searchBtn">تلاش</button>
+        </div>
+
+        <div class="card">
+
+            <div class="state visible" id="stateIdle">
+                شہر لکھیں اور موسم دیکھیں 🌤️
+            </div>
+
+            <div class="state" id="stateLoading">
+                <div class="spinner"></div>
+                <span id="loadingText">موسم لایا جا رہا ہے...</span>
+            </div>
+
+            <div class="state error" id="stateError">
+                کچھ غلط ہو گیا۔ شہر کا نام چیک کریں یا دوبارہ کوشش کریں۔
+            </div>
+
+            <div class="weather-main" id="weatherMain">
+                <div class="place-name" id="placeName">—</div>
+                <div class="place-date" id="placeDate">—</div>
+
+                <div class="temp-row">
+                    <div class="temp-big" id="tempBig">--<sup>°C</sup></div>
+                    <div class="icon-wrap" id="iconWrap"></div>
+                </div>
+
+                <div class="condition" id="condition">—</div>
+                <div class="feels-like" id="feelsLike">—</div>
+
+                <div class="divider"></div>
+
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-label" id="labelHumidity">نمی</div>
+                        <div class="stat-value" id="humidity">--%</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label" id="labelWind">ہوا</div>
+                        <div class="stat-value" id="wind">-- km/h</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label" id="labelPressure">دباؤ</div>
+                        <div class="stat-value" id="pressure">--</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer id="footerText">Powered by OpenWeatherMap</footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
